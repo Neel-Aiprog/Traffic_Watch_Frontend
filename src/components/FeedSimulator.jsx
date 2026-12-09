@@ -146,7 +146,7 @@ export default function FeedSimulator({ onIncidentSubmit, isSubmitting }) {
     clearInterval(countdownRef.current);
   }, []);
 
-  const nextIncident = DEMO_FEED[running ? idxRef.current : 0];
+  const nextIncident = DEMO_FEED[running ? currentIdx : 0];
   const progress = ((INTERVAL_MS / 1000 - countdown) / (INTERVAL_MS / 1000)) * 100;
 
   return (
@@ -204,7 +204,7 @@ export default function FeedSimulator({ onIncidentSubmit, isSubmitting }) {
           <div className="space-y-1">
             {DEMO_FEED.map((inc, i) => (
               <div key={i} className={`flex items-center gap-2 font-data-md text-[9px] tracking-widest transition-colors ${
-                running && i === (idxRef.current === 0 ? DEMO_FEED.length - 1 : idxRef.current - 1)
+                running && i === (currentIdx === 0 ? DEMO_FEED.length - 1 : currentIdx - 1)
                   ? "text-primary"
                   : "text-outline/50"
               }`}>

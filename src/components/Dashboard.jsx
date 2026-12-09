@@ -1,7 +1,6 @@
 import { useState, useCallback, useEffect } from "react";
 import IncidentForm from "./IncidentForm";
 import PredictionResult from "./PredictionResult";
-import ModelVotingPanel from "./ModelVotingPanel";
 import IncidentLog from "./IncidentLog";
 import ParticleField from "./ParticleField";
 import { predictSeverity, SessionExpiredError, logout } from "./Api";

@@ -41,9 +41,11 @@ export default function AccessGate({ onAccessGranted, isRegisterMode = false, on
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => { const t = setTimeout(() => setMounted(true), 80); return () => clearTimeout(t); }, []);
-  useEffect(() => {
+
+  function handleModeToggle() {
     setErrorMessage(null);
-  }, [isRegisterMode]);
+    onAuthModeToggle?.();
+  }
 
   async function handleVerify(e) {
     e.preventDefault();
@@ -244,7 +246,7 @@ export default function AccessGate({ onAccessGranted, isRegisterMode = false, on
           </form>
 
           {/* Mode toggle — larger tap target on mobile */}
-          <button onClick={onAuthModeToggle}
+          <button onClick={handleModeToggle}
             className="text-center font-label-caps text-[9px] text-outline/50 hover:text-outline/80 tracking-widest transition-colors underline underline-offset-2 decoration-outline/20 min-h-[44px] flex items-center justify-center touch-manipulation">
             {isRegisterMode
               ? "EXISTING OPERATOR? — LOGIN"

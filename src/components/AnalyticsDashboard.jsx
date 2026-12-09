@@ -27,27 +27,32 @@ function DonutChart({ data }) {
 
   const cx = 56, cy = 56, r = 44, strokeW = 14;
   const circumference = 2 * Math.PI * r;
-  let offset = 0;
+  const segments = data.reduce((acc, d) => {
+    const offset = acc.length === 0 ? 0 : acc[acc.length - 1].nextOffset;
+    const dash = (d.value / total) * circumference;
+    acc.push({
+      color: d.color,
+      dash,
+      gap: circumference - dash,
+      offset,
+      nextOffset: offset + dash,
+    });
+    return acc;
+  }, []);
 
   return (
     <div className="flex items-center gap-4">
       <svg width={112} height={112} style={{ transform: "rotate(-90deg)", flexShrink: 0 }}>
         <circle cx={cx} cy={cy} r={r} fill="none"
           stroke="rgba(255,255,255,0.04)" strokeWidth={strokeW} />
-        {data.map((d, i) => {
-          const dash = (d.value / total) * circumference;
-          const gap  = circumference - dash;
-          const seg  = (
-            <circle key={i} cx={cx} cy={cy} r={r} fill="none"
-              stroke={d.color} strokeWidth={strokeW}
-              strokeDasharray={`${dash} ${gap}`}
-              strokeDashoffset={-offset}
-              style={{ transition: "stroke-dasharray 0.6s ease" }}
-            />
-          );
-          offset += dash;
-          return seg;
-        })}
+        {segments.map((seg, i) => (
+          <circle key={i} cx={cx} cy={cy} r={r} fill="none"
+            stroke={seg.color} strokeWidth={strokeW}
+            strokeDasharray={`${seg.dash} ${seg.gap}`}
+            strokeDashoffset={-seg.offset}
+            style={{ transition: "stroke-dasharray 0.6s ease" }}
+          />
+        ))}
         {/* Centre label */}
         <text x={cx} y={cy} textAnchor="middle" dominantBaseline="middle"
           style={{ transform: "rotate(90deg)", transformOrigin: `${cx}px ${cy}px`,

@@ -1,18 +1,22 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 
-// Generates N floating particle divs with randomized positions, sizes,
-// and animation durations so the background looks organic rather than
-// mechanical. Kept as a separate component so it renders once and
-// doesn't re-compute on every parent state change.
-export default function ParticleField({ count = 28 }) {
-  const particles = useMemo(() => Array.from({ length: count }, (_, i) => ({
+function createParticles(count) {
+  return Array.from({ length: count }, (_, i) => ({
     id: i,
     left: `${Math.random() * 100}%`,
     size: Math.random() > 0.7 ? "2px" : "1px",
     duration: `${14 + Math.random() * 18}s`,
     delay: `${Math.random() * 12}s`,
     opacity: 0.15 + Math.random() * 0.35,
-  })), [count]);
+  }));
+}
+
+// Generates N floating particle divs with randomized positions, sizes,
+// and animation durations so the background looks organic rather than
+// mechanical. Kept as a separate component so it renders once and
+// doesn't re-compute on every parent state change.
+export default function ParticleField({ count = 28 }) {
+  const [particles] = useState(() => createParticles(count));
 
   const dataStreams = useMemo(() => Array.from({ length: 4 }, (_, i) => ({
     id: i,

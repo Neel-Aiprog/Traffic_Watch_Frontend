@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useCallback } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const BOOT_LINES = [
   { t: 0,    text: "INITIALIZING TRAFFIC_WATCH v4.02..." },
